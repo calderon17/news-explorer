@@ -14,13 +14,29 @@ export default function LoginModal({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [localError, setLocalError] = useState("");
-  const [isFormValid, setIsFormValid] = useState(false);
+  const [touched, setTouched] = useState({});
   // const [errorMessage, setErrorMessage] = useState(""); // past way of using error
 
   // using parent errowhen provided, else local
   const errorMessage = externalError || localError;
 
   /// /////////////// Handlers ///////////
+
+  const errors = {};
+  if (!email.trim()) {
+    errors.email = "Email is required";
+  } else if (!email.includes("@")) {
+    errors.email = "Invalid email address";
+  }
+
+  if (!password.trim()) {
+    errors.password = "Password is required";
+  }
+
+  const isFormValid = Object.keys(errors).length === 0;
+
+  const handleBlur = (field) =>
+    setTouched((prev) => ({ ...prev, [field]: true }));
 
   const handleEmailChange = (e) => {
     setEmail(e.target.value);
@@ -50,16 +66,9 @@ export default function LoginModal({
       setEmail("");
       setPassword("");
       setLocalError("");
+      setTouched({});
     }
   }, [isOpen]);
-
-  useEffect(() => {
-    setIsFormValid(
-      email.trim().length > 0 &&
-        password.trim().length > 0 &&
-        email.includes("@")
-    );
-  }, [email, password]);
 
   return (
     <ModalWithForm
@@ -69,7 +78,6 @@ export default function LoginModal({
       onClose={onClose}
       isOpen={isOpen}
       onSubmit={handleSubmit}
-      isFormValid={isFormValid && !isLoading}
       isDisabled={isLoading || !isFormValid}
       switchButton={
         <button
@@ -85,20 +93,26 @@ export default function LoginModal({
         <div className="modal__error-message">{errorMessage}</div>
       )}
 
-      <label htmlFor="login-email" className="modal__label modal__label-email">
+           <label htmlFor="login-email" className="modal__label modal__label-email">
         Email{" "}
         <input
           type="email"
           name="email"
-          className="modal__input"
+          className={`modal__input ${
+            touched.email && errors.email ? "modal__input_type_error" : ""
+          }`}
           id="login-email"
           placeholder="email"
           required
           onChange={handleEmailChange}
+          onBlur={() => handleBlur("email")}
           value={email}
-          // disabled={isLoading}
         />
+        {touched.email && errors.email && (
+          <span className="modal__error">{errors.email}</span>
+        )}
       </label>
+
       <label
         htmlFor="login-password"
         className="modal__label modal__label-password"
@@ -108,16 +122,19 @@ export default function LoginModal({
           type="password"
           name="password"
           className={`modal__input ${
-            errorMessage ? "modal__input_type_error" : ""
+            touched.password && errors.password ? "modal__input_type_error" : ""
           }`}
           id="login-password"
           placeholder="password"
           autoComplete="current-password"
           required
           onChange={handlePasswordChange}
+          onBlur={() => handleBlur("password")}
           value={password}
-          // disabled={isLoading}
         />
+        {touched.password && errors.password && (
+          <span className="modal__error">{errors.password}</span>
+        )}
       </label>
     </ModalWithForm>
   );

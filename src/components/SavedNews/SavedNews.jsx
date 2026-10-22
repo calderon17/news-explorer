@@ -1,5 +1,4 @@
 import "./SavedNews.css";
-import { Navigate } from "react-router-dom";
 import NewsCard from "../NewsCard/NewsCard";
 
 
@@ -10,8 +9,6 @@ function SavedNews({
   onToggleSave,
   currentUser,
 }) {
-
-  if (!isLoggedIn) return <Navigate to="/" />;
 
   const name = currentUser?.username || currentUser?.name || "User";
   const count = savedArticles.length;

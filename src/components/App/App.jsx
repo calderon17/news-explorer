@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import { fetchNews } from "../../utils/newsApi.js";
 
+import ProtectedRoute from "../ProtectedRoute/ProtectedRoute";
+
 import "./App.css";
 import Header from "../Header/Header";
 import Main from "../Main/Main";
@@ -252,12 +254,14 @@ function App() {
               <Route
                 path="/saved-news"
                 element={
+                  <ProtectedRoute isLoggedIn={isLoggedIn}>
                   <SavedNews
                     savedArticles={savedArticles}
                     currentUser={currentUser}
                     isLoggedIn={isLoggedIn}
                     onToggleSave={handleToggleSave}
                   />
+                  </ProtectedRoute>
                 }
               />
             </Routes>

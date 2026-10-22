@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page app fallback: serve index.html for any path that isn't a real
+# file, so React Router can handle routes like /saved-news on a direct visit.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

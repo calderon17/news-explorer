@@ -16,7 +16,6 @@ function Header({ setActiveModal, onSignOut }) {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <>
       <header
         className={`header ${onSaved ? "header__saved" : "header__home"} ${isMenuOpen ? "header_menu-open" : ""}`} 
       >
@@ -60,7 +59,6 @@ function Header({ setActiveModal, onSignOut }) {
           </div>
         </div>
       </header>
-    </>
   );
 }
 
