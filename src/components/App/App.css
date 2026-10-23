@@ -25,7 +25,7 @@ body,
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  background-image: url("src/images/image-background.jpg");
+  background-image: url("../../images/image-background.jpg");
 }
 
 .page_content {

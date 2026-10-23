@@ -3,6 +3,8 @@
 A responsive React + Vite application for searching news articles and saving
 favorites. Built as part of the TripleTen Software Engineering Bootcamp.
 
+**🌐 Live site: https://calderon17.github.io/news-explorer/**
+
 ---
 
 ## 🔑 Test credentials
