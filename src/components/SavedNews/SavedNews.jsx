@@ -53,6 +53,7 @@ function SavedNews({
                 isLoggedIn={isLoggedIn}
                 isSaved={true}
                 onToggleSave={onToggleSave}
+                onSavedPage
               />
             ))}
           </ul>

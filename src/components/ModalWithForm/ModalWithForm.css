@@ -106,7 +106,6 @@
 
   width: 360px;
   height: 64px;
-  margin: 8px 0 0;
   cursor: pointer;
   margin: auto;
 }
@@ -174,6 +173,17 @@
   cursor: not-allowed;
 }
 
+.modal__close:hover {
+  opacity: 0.6;
+}
+
+.modal__submit:not(:disabled):hover {
+  background-color: #347eff;
+}
+
+.modal__submit-switch:hover {
+  color: rgba(0, 0, 0, 0.8);
+}
 
 @media (max-width: 767px) {
 .modal.modal__opened {

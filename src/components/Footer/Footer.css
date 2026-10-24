@@ -57,6 +57,13 @@
   padding: 0 24px 0 0;
 }
 
+.footer__Home:hover,
+.footer__tripleten:hover,
+.footer__github:hover,
+.footer__facebook:hover {
+  opacity: 0.6;
+}
+
 
 @media (min-width: 768px) and (max-width: 1230px) {
 .footer__left {

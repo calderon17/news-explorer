@@ -1,8 +1,9 @@
 import "./NewsCard.css";
+import Trash from "../../images/trash.svg";
 import Save from "../../images/save.svg";
 import Savefilled from "../../images/save-filled.svg";
 
-function NewsCard({ article, isLoggedIn, isSaved, onToggleSave }) {
+function NewsCard({ article, isLoggedIn, isSaved, onToggleSave, onSavedPage = false }) {
   if (!article) return null;
 
   const {
@@ -31,8 +32,17 @@ function NewsCard({ article, isLoggedIn, isSaved, onToggleSave }) {
   };
 
   let saveTitle = "Sign in to save articles";
-  if (isLoggedIn) {
+  if (onSavedPage) {
+    saveTitle = "Remove from saved";
+  } else if (isLoggedIn) {
     saveTitle = isSaved ? "Remove from saved" : "Save article";
+  }
+
+  let saveIcon = Save;
+  if (onSavedPage) {
+    saveIcon = Trash;
+  } else if (isLoggedIn && isSaved) {
+    saveIcon = Savefilled;
   }
 
   return (
@@ -48,12 +58,17 @@ function NewsCard({ article, isLoggedIn, isSaved, onToggleSave }) {
             type="button"
             className={`news-card__save ${
               isSaved ? "news-card__save_active" : ""
-            } ${!isLoggedIn ? "news-card__save_disabled" : ""}`}
+            } ${!isLoggedIn ? "news-card__save_disabled" : ""} ${
+              onSavedPage ? "news-card__save_type_trash" : " "
+            }`}
             title={saveTitle}
             onClick={handleSaveClick}
             disabled={!isLoggedIn}
           >
-            <img src={isLoggedIn && isSaved ? Savefilled : Save} alt="save" />
+              <img
+              src={saveIcon}
+              alt={onSavedPage ? "remove from saved" : "save"}
+            />
           </button>
           {urlToImage ? (
             <img src={urlToImage} alt={title} className="news-card__image" />

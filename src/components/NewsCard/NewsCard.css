@@ -10,6 +10,7 @@
 
   height: 100%;
   width: 100%;
+  transition: box-shadow 0.3s ease;
 }
 
 .news-card__image {
@@ -38,6 +39,10 @@
 
 .news-card__save:hover img {
   content: url("../../images/save-hover.svg");
+}
+
+.news-card__save_type_trash:hover img {
+  content: url("../../images/trash-hover.svg");
 }
 
 .news-card__content {
@@ -96,7 +101,10 @@
   /* padding: auto 0 0; */
   color: #b6bcbf;
   margin: auto 0 0 0; 
+}
 
+.news-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 @media (min-width: 768px) and (max-width: 1230px) {
