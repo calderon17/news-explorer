@@ -1,8 +1,7 @@
-const newsApiBaseUrl =
-  process.env.NODE_ENV === "production"
+const newsApiBaseUrl = import.meta.env.PROD
     ? "https://nomoreparties.co/news/v2/everything"
     : "https://newsapi.org/v2/everything";
-
+    
 const apiKey = "1dc664970bb247d794d3586af97f4e6a";
 
 export async function fetchNews(query) {

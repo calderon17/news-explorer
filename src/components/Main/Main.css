@@ -211,7 +211,12 @@
 }
 
 .main__results-error {
-  color: whitesmoke;
+ color: #1a1b22;
+  text-align: center;
+  padding: 80px 0;
+  font-family: Roboto;
+  font-size: 18px;
+  line-height: 24px;
 }
 
 .main__show-more {
