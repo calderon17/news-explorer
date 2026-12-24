@@ -177,10 +177,10 @@
   
 
   display: grid;
-  justify-content: start;
+  justify-content: center;
   gap: 16px;
 
-  grid-template-columns: repeat(3, 400px);
+  grid-template-columns: repeat(3, minmax(0, 400px));
     grid-auto-rows: minmax(auto, 576px);
 }
 
@@ -236,14 +236,12 @@
   background-color: #e8e8e8;
 }
 
-
-
 @media (min-width: 768px) and (max-width: 1230px) {
   .main__cards-grid {
     grid-template-columns: repeat(3, 224px);
     grid-auto-rows: minmax(auto, 420px);
     gap: 8px;
-    margin: 0 0 32px;
+    margin: 0 auto 32px;
   }
 
   .main__search {
@@ -305,7 +303,7 @@
     grid-template-columns: repeat(1, 288px);
     grid-auto-rows: minmax(auto, 440px);
     gap: 8px;
-    margin: 0 0 32px;
+    margin: 0 auto 32px;
   }
 
   .main__author {
