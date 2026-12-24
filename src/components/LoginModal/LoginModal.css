@@ -1,6 +1,5 @@
 .modal__content_type_signin {
-  height: 100%;
-  max-height: 380px; /* smaller height for login */
+
   padding: 34px 35px 28px;
 }
 

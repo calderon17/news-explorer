@@ -92,6 +92,7 @@
   color: #fff;
   cursor: pointer;
   margin: auto;
+  transition: opacity 0.3s ease;
 }
 
 .header__button-sign-out {
@@ -274,6 +275,17 @@
     width: 100%;
     margin-top: 10px;
   }
+
+  .header.header_menu-open .header__title,
+  .header.header_menu-open .Header__user,
+  .header.header_menu-open .header__button-sign-out {
+    color: #fff;
+  }
+
+  .header.header_menu-open .header__button-sign-out {
+    border-color: rgba(255, 255, 255, 1);
+}
+
 }
 
 
